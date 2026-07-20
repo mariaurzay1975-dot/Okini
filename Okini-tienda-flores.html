@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petals & Co. - Tienda de Flores Online en España</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #faf8f5;
+            --text-main: #2c2a29;
+            --accent-pink: #d98272;
+            --accent-soft: #f4eae6;
+            --white: #ffffff;
+            --gray-light: #e5e0dc;
+            --gray-text: #777777;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Cabecera */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--accent-pink);
+        }
+
+        .cart-btn {
+            background: var(--accent-soft);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--accent-pink);
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .cart-btn:hover {
+            background: #ecdcd6;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), url('https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            color: var(--white);
+            min-height: 480px;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 46px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            max-width: 600px;
+        }
+
+        .btn-primary {
+            background-color: var(--white);
+            color: var(--text-main);
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background-color: var(--accent-pink);
+            color: var(--white);
+        }
+
+        /* Filtros y Secciones */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid var(--gray-light);
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--accent-pink);
+            border-color: var(--accent-pink);
+            color: var(--white);
+        }
+
+        /* Catálogo de Productos Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--gray-text);
+            margin-bottom: 12px;
+        }
+
+        .product-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .product-price {
+            font-weight: 600;
+            color: var(--accent-pink);
+            font-size: 18px;
+        }
+
+        .btn-add {
+            background-color: var(--text-main);
+            color: var(--white);
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: var(--accent-pink);
+        }
+
+        /* Panel Lateral (Sidebar Carrito) */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+            z-index: 1001;
+        }
+
+        .sidebar-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: var(--white);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1002;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--gray-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .cart-items {
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--bg-color);
+        }
+
+        .cart-item-info h4 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .cart-item-info span {
+            font-size: 13px;
+            color: var(--accent-pink);
+            font-weight: 600;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .cart-item-remove:hover {
+            color: #d9534f;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--gray-light);
+            background: var(--bg-color);
+        }
+
+        .cart-summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--gray-text);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            border-top: 1px solid var(--gray-light);
+            padding-top: 10px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: var(--accent-pink);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s;
+        }
+
+        .btn-checkout:hover {
+            background-color: #c46d5d;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--white);
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--gray-light);
+            margin-top: 80px;
+            color: var(--gray-text);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera -->
+    <header>
+        <a href="#" class="logo">Petals & Co.</a>
+        <nav>
+            <a href="#catalogo" onclick="filterProducts('all')">Colección</a>
+            <a href="#catalogo" onclick="filterProducts('cumpleanos')">Cumpleaños</a>
+            <a href="#catalogo" onclick="filterProducts('enamorados')">Enamorados</a>
+            <a href="#catalogo" onclick="filterProducts('condolencia')">Condolencias</a>
+        </nav>
+        <button class="cart-btn" onclick="toggleCart()">Carrito (<span id="cart-count">0</span>)</button>
+    </header>
+
+    <!-- Overlay y Sidebar del Carrito -->
+    <div class="sidebar-overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Tu Cesta de Flores</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer">
+            <p style="color: #777; text-align: center; margin-top: 40px;">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary-line">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">0.00 €</span>
+            </div>
+            <div class="cart-summary-line">
+                <span>Gastos de envío:</span>
+                <span id="shipping-cost">5.95 €</span>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">0.00 €</span>
+            </div>
+            <button class="btn-checkout" onclick="alert('¡Redirigiendo a pasarela de pago segura!')">Tramitar Pedido</button>
+        </div>
+    </div>
+
+    <!-- Hero / Portada -->
+    <section class="hero">
+        <h1>Flores frescas con alma y diseño</h1>
+        <p>Arreglos artesanales seleccionados a mano y entregados a domicilio con elegancia.</p>
+        <a href="#catalogo" class="btn-primary">Ver Catálogo Completo</a>
+    </section>
+
+    <!-- Catálogo de Productos -->
+    <main class="container" id="catalogo">
+        <div class="section-header">
+            <h2 class="section-title">Elige el arreglo perfecto</h2>
+            <p style="color: var(--gray-text); font-size: 15px;">Filtra por ocasión o variedad de flor preferida</p>
+        </div>
+
+        <!-- Botones de Filtro -->
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterProducts('all')">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('cumpleanos')">Cumpleaños</button>
+            <button class="filter-btn" onclick="filterProducts('enamorados')">Enamorados</button>
+            <button class="filter-btn" onclick="filterProducts('condolencia')">Condolencias</button>
+            <button class="filter-btn" onclick="filterProducts('rosas')">Rosas</button>
+            <button class="filter-btn" onclick="filterProducts('peonias')">Peonías</button>
+        </div>
+
+        <!-- Rejilla de Productos -->
+        <div class="product-grid" id="productGrid">
+            <!-- Productos generados dinámicamente -->
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 Petals & Co. Todos los derechos reservados. Gastos de envío fijos: 5.95 €.</p>
+    </footer>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        const products = [
+            // Cumpleaños
+            { id: 1, name: "Ramo Alegría Vital", category: "cumpleanos", type: "variadas", price: 32.00, tag: "Cumpleaños", img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=600&q=80", desc: "Vibrante combinación de flores silvestres multicolor." },
+            { id: 2, name: "Symphony de Girasoles", category: "cumpleanos", type: "silvestres", price: 29.00, tag: "Cumpleaños", img: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=600&q=80", desc: "Girasoles radiantes acompañados de verdes de temporada." },
+            { id: 3, name: "Celebración Rosa", category: "cumpleanos", type: "rosas", price: 39.50, tag: "Cumpleaños", img: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80", desc: "Ramo festivo con rosas rosadas y margaritas." },
+            { id: 4, name: "Tulipanes de Fiesta", category: "cumpleanos", type: "silvestres", price: 34.00, tag: "Cumpleaños", img: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=600&q=80", desc: "Selección fresca de tulipanes de colores variados." },
+            { id: 5, name: "Jardín de Aniversario", category: "cumpleanos", type: "peonias", price: 46.00, tag: "Cumpleaños", img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80", desc: "Arreglo alegre con mezcla de peonías y claveles finos." },
+
+            // Enamorados
+            { id: 6, name: "Passion Rouge", category: "enamorados", type: "rosas", price: 49.00, tag: "Enamorados", img: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=600&q=80", desc: "Ramo clásico de 12 rosas rojas de tallo largo." },
+            { id: 7, name: "Amour Sublime", category: "enamorados", type: "peonias", price: 54.00, tag: "Enamorados", img: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=600&q=80", desc: "Delicadas peonías rosadas expresión de romance puro." },
+            { id: 8, name: "Eterno Romance", category: "enamorados", type: "rosas", price: 42.00, tag: "Enamorados", img: "https://images.unsplash.com/photo-1559563458-527698bf5295?auto=format&fit=crop&w=600&q=80", desc: "Rosas rojas y blancas entrelazadas con eucalipto." },
+            { id: 9, name: "Dulce Tentación", category: "enamorados", type: "silvestres", price: 36.50, tag: "Enamorados", img: "https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=600&q=80", desc: "Tonos pasteles suaves para enamorar a primera vista." },
+            { id: 10, name: "Rojo Deseo Plus", category: "enamorados", type: "rosas", price: 65.00, tag: "Enamorados", img: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=600&q=80", desc: "Imponente ramo premium de 24 rosas rojas selectas." },
+
+            // Condolencia
+            { id: 11, name: "Paz Eterna Blanco", category: "condolencia", type: "rosas", price: 45.00, tag: "Condolencia", img: "https://images.unsplash.com/photo-1533619239233-6280475a633a?auto=format&fit=crop&w=600&q=80", desc: "Arreglo sobrio de rosas blancas y liliums puros." },
+            { id: 12, name: "Consuelo Silvestre", category: "condolencia", type: "silvestres", price: 38.00, tag: "Condolencia", img: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80", desc: "Composición respetuosa en tonos blancos y verdes." },
+            { id: 13, name: "Memoria Serena", category: "condolencia", type: "peonias", price: 52.00, tag: "Condolencia", img: "https://images.unsplash.com/photo-1457089328219-861c351f0290?auto=format&fit=crop&w=600&q=80", desc: "Peonías blancas y flores delicadas de recuerdo." },
+            { id: 14, name: "Homenaje Blanco", category: "condolencia", type: "rosas", price: 40.00, tag: "Condolencia", img: "https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=600&q=80", desc: "Ramo funerario tradicional con finos acabados." },
+            { id: 15, name: "Luz y Memoria", category: "condolencia", type: "silvestres", price: 35.00, tag: "Condolencia", img: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=600&q=80", desc: "Detalle floral discreto de tonos claros y calmados." }
+        ];
+
+        let cart = [];
+        const shippingFee = 5.95;
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter || p.type === filter);
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-img-wrapper">
+                            <span class="product-tag">${p.tag}</span>
+                            <img src="${p.img}" alt="${p.name}" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <div>
+                                <h3 class="product-title">${p.name}</h3>
+                                <p class="product-desc">${p.desc}</p>
+                            </div>
+                            <div class="product-price-row">
+                                <span class="product-price">${p.price.toFixed(2)} €</span>
+                                <button class="btn-add" onclick="addToCart(${p.id})">Añadir</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts(category);
+        }
+
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            updateCartUI();
+            toggleCart();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const countBadge = document.getElementById('cart-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total-price');
+
+            countBadge.innerText = cart.length;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: #777; text-align: center; margin-top: 40px;">Tu carrito está vacío</p>';
+                subtotalEl.innerText = '0.00 €';
+                totalEl.innerText = '0.00 €';
+                return;
+            }
+
+            container.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                subtotal += item.price;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span>${item.price.toFixed(2)} €</span>
+                        </div>
+                        <button class="cart-item-remove" onclick="removeFromCart(${index})">Eliminar</button>
+                    </div>
+                `;
+            });
+
+            const total = subtotal + shippingFee;
+            subtotalEl.innerText = subtotal.toFixed(2) + ' €';
+            totalEl.innerText = total.toFixed(2) + ' €';
+        }
+
+        // Inicializar renderizado
+        renderProducts('all');
+    </script>
+</body>
+</html>
